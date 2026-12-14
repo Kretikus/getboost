@@ -54,6 +54,19 @@ NuGet Packages for [Boost](http://boost.org).
 3. Rename it to `boost`.
 4. Run [boost.bat](boost.bat). It may take several hours to complete.
 
+### Building Boost with the vc143 toolset
+
+[vc143\build_vc143.bat](vc143/build_vc143.bat) builds the vc143 (MSVC v143) binaries in the layout the builder expects.
+The v143 toolset is used even if it is installed side by side in a newer Visual Studio, e.g. Visual Studio 2026.
+
+1. Extract the Boost sources to a folder named `boost` inside `boostorg`, next to the folder that contains the getboost clone, e.g. `C:\src\boostorg\boost` for `C:\src\git\getboost`.
+   This matches `Config.BoostDir` in the builder. Set `BOOST_ROOT_DIR` to use another `boostorg` folder.
+2. Optionally set `ZLIB_SOURCE` to a zlib source folder to build `boost_zlib`.
+3. Run `vc143\build_vc143.bat` for x64 only, or `vc143\build_vc143.bat 64 32` for x64 and x86.
+   The libraries end up in `boost\lib64-msvc-14.3` and `boost\lib32-msvc-14.3`.
+
+Python, MPI and bzip2 are not built.
+
 ## Building NuGet Packages
 
 1. Open [builder\builder.sln](builder/builder.sln) in Visual Studio 2017 or higher.
