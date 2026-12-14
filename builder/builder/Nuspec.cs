@@ -92,19 +92,23 @@ namespace builder
                 }).WaitForExit();
             var nupkgFile = id + "." + version + ".nupkg";
             Console.WriteLine("uploading: " + nupkgFile);
-            {
-                var p = Process.Start(
-                  new ProcessStartInfo(
-                      @"..\..\..\packages\NuGet.CommandLine.6.9.1\tools\nuget.exe",
-                      $"push {nupkgFile} -Source https://api.nuget.org/v3/index.json -ApiKey {ApiKey.Value}")
-                  {
-                      UseShellExecute = false,
-                  });
-                p.WaitForExit();
-                if (p.ExitCode != 0) {
-                    Environment.Exit(p.ExitCode);
-                }
-            }
+
+            // Disabled upload
+/*
+{
+var p = Process.Start(
+  new ProcessStartInfo(
+      @"..\..\..\packages\NuGet.CommandLine.6.9.1\tools\nuget.exe",
+      $"push {nupkgFile} -Source https://api.nuget.org/v3/index.json -ApiKey {ApiKey.Value}")
+  {
+      UseShellExecute = false,
+  });
+p.WaitForExit();
+if (p.ExitCode != 0) {
+    Environment.Exit(p.ExitCode);
+}
+}
+*/
         }
 
         public static void Create(

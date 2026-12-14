@@ -6,7 +6,7 @@ namespace builder
     public static class Config
     {
         public static readonly Version Version = 
-            new StableVersion(1, 87, 0);
+            new StableVersion(1, 93, 0);
 
         public static readonly List[] Release =
         {
@@ -42,7 +42,7 @@ namespace builder
             { "vc140", new CompilerInfo("Visual Studio 2015 Update 3") },
             { "vc141", new CompilerInfo("Visual Studio 2017 15.9.67") },
             { "vc142", new CompilerInfo("Visual Studio 2019 16.11.41") },
-            { "vc143", new CompilerInfo("Visual Studio 2022 17.11.5") },
+            { "vc143", new CompilerInfo("Visual Studio 2022 (MSVC v143 14.44)") },
         };
 
         public static int CompilerNumber(string key)
